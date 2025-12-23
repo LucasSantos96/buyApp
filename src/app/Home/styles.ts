@@ -7,6 +7,14 @@ export const styles = StyleSheet.create({
     backgroundColor: "#d0d2d8",
     paddingTop: 62,
   },
+  header: {
+    flexDirection: "row",
+    gap: 12,
+    width: "100%",
+    borderBottomWidth: 1,
+    borderBottomColor: "#b7b9c0ff",
+    paddingBottom: 12,
+  },
   logo: {
     height: 34,
     width: 134,
@@ -24,6 +32,15 @@ export const styles = StyleSheet.create({
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     padding: 24,
+    paddingTop: 32,
     marginTop: 24,
   },
+  clearButton: {
+    marginLeft: "auto",
+  },
+  clearText: {
+    fontSize: 12,
+    color: "#828282",
+    fontWeight: 600,
+  }
 });
