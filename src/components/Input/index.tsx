@@ -5,7 +5,8 @@ import { styles } from './styles'
 
 export const Input = ({...rest}:TextInputProps) => {
   return (
-    <TextInput {...rest} style={styles.containder}/>
+    <TextInput {...rest} style={styles.containder}
+    placeholderTextColor={"#74798b"}/>
   )
 }
 

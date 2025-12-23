@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
     gap: 12,
     width: "100%",
     borderBottomWidth: 1,
-    borderBottomColor: "#b7b9c0ff",
+    borderBottomColor: "#9fa0a1ff",
     paddingBottom: 12,
   },
   logo: {
@@ -42,5 +42,20 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     color: "#828282",
     fontWeight: 600,
-  }
+  },
+  separator: {
+    width: "100%",
+    height: 1,
+    backgroundColor: "#cfcfd1ff",
+    marginVertical: 16,
+  },
+  listContent: {
+    padding: 24,
+    paddingBottom: 62,
+  },
+  empty: {
+    fontSize: 14,
+    color: "#808080",
+    textAlign: "center",
+  },
 });
