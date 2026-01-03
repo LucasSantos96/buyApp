@@ -6,7 +6,7 @@ import {
 } from "react-native";
 import { styles } from "./styles";
 import { FilterStatus } from "@/types/FilterStatus";
-import {CircleDashed, CircleCheck} from "lucide-react-native"
+import { CircleDashed, CircleCheck } from "lucide-react-native";
 import { StatusIcon } from "../StatusIcon";
 
 type Props = TouchableOpacityProps & {
@@ -20,7 +20,7 @@ export function Filter({ status, isActive, ...rest }: Props) {
       {...rest}
       activeOpacity={0.8}
     >
-        <StatusIcon status={status}/>
+      <StatusIcon status={status} />
       <Text style={styles.title}>
         {status === FilterStatus.DONE ? "Comprados" : "Pendentes"}
       </Text>

@@ -35,23 +35,69 @@ export const Home = () => {
       description,
       status: FilterStatus.PENDING,
     };
-    await itemsStorage.add(newItem);
-    await getItems();
 
+    await itemsStorage.add(newItem);
+    await itemsByStatus();
+
+    setFilter(FilterStatus.PENDING);
     setDescription("");
+    Alert.alert("Adicionado", `Adicionado ${description}`);
   }
 
-  async function getItems() {
+  async function itemsByStatus() {
     try {
-      const response = await itemsStorage.get();
+      const response = await itemsStorage.getByStatus(filter!);
       setItems(response);
     } catch (error) {
       Alert.alert("Erro", "Não foi possível filtrar os itens");
     }
   }
+
+
+  async function handleRemove (id:string){
+    try {
+      await itemsStorage.remove(id)
+      await itemsByStatus()
+    } catch (error) {
+      console.log(error)
+      Alert.alert("Remover", "Não foi possível remover.")
+    }
+  }
+
+
+  function handleClear (){
+    Alert.alert("Limpar", "Deseja remover todos?",[
+      {text:"Não", style: "cancel"},
+      {text:"Sim", onPress: ()=> onClear()},
+
+    ])
+  }
+
+  async function onClear() {
+    try {
+      await itemsStorage.clear()
+      setItems([])
+    } catch (error) {
+      console.log(error)
+      Alert.alert("Erro","Não foi possível remover todos os itens.")
+    }
+  }
+
+
+
+  async function handleToggleItemStatus(id:string) {
+    try {
+      await itemsStorage.toggleStatus(id)
+      await itemsByStatus()
+    } catch (error) {
+      console.log(error)
+      Alert.alert("Erro","Não foi possível atualizar o status.")
+    }
+  }
   useEffect(() => {
-    getItems();
-  }, []);
+    itemsByStatus();
+  }, [filter]);
+
   return (
     <View style={styles.container}>
       <Image style={styles.logo} source={require("@/assets/logo.png")} />
@@ -74,7 +120,7 @@ export const Home = () => {
               onPress={() => setFilter(status)}
             />
           ))}
-          <TouchableOpacity style={styles.clearButton} activeOpacity={0.8}>
+          <TouchableOpacity style={styles.clearButton} activeOpacity={0.8} onPress={handleClear}>
             <Text style={styles.clearText}>Limpar</Text>
           </TouchableOpacity>
         </View>
@@ -85,8 +131,8 @@ export const Home = () => {
           renderItem={({ item }) => (
             <Item
               data={item}
-              onRemove={() => console.log("remove")}
-              onStatus={() => console.log("status")}
+              onRemove={() => handleRemove(item.id)}
+              onStatus={() => handleToggleItemStatus(item.id)}
             />
           )}
           showsVerticalScrollIndicator={false}
