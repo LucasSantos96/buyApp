@@ -12,16 +12,17 @@ import { Input } from "@/components/Input";
 import { Filter } from "@/components/Filter";
 import { FilterStatus } from "@/types/FilterStatus";
 import { Item } from "@/components/Item";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { itemsStorage, ItemStorage } from "@/storage/itemsStorage";
 
 const FILTER_STATUS: FilterStatus[] = [FilterStatus.DONE, FilterStatus.PENDING];
 
 export const Home = () => {
   const [filter, setFilter] = useState<FilterStatus>();
-  const [items, setItems] = useState<any>([]);
+  const [items, setItems] = useState<ItemStorage[]>([]);
   const [description, setDescription] = useState("");
 
-  function handleAdd() {
+  async function handleAdd() {
     if (!description.trim()) {
       return Alert.alert(
         "Adicionar",
@@ -34,11 +35,23 @@ export const Home = () => {
       description,
       status: FilterStatus.PENDING,
     };
-    setItems((prevState:any)=> [...prevState,newItem])
+    await itemsStorage.add(newItem);
+    await getItems();
 
-    setDescription('')
+    setDescription("");
   }
 
+  async function getItems() {
+    try {
+      const response = await itemsStorage.get();
+      setItems(response);
+    } catch (error) {
+      Alert.alert("Erro", "Não foi possível filtrar os itens");
+    }
+  }
+  useEffect(() => {
+    getItems();
+  }, []);
   return (
     <View style={styles.container}>
       <Image style={styles.logo} source={require("@/assets/logo.png")} />
